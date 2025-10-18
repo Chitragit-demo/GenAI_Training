@@ -1,4 +1,8 @@
-GOAL - PROMPT TO CONVERT INTO Non-functional testcases
+ASSIGNMENT 1: Build the follwoing API requests
+
+A) PROMPT TO CONVERT INTO Non-functional testcases
+
+GOAL - User Story is converted into Non-functional testcases
 
 Prompt - in API requests
 POST - https://api.groq.com/openai/v1/chat/completions
@@ -15,4 +19,353 @@ OUTPUT:
 
 "role": "assistant",
                 "content": "**Research Case History System Non-Functional Test Cases**\n======================================================\n\n### **1. Performance Test Cases**\n\n#### 1.1 System Response Time\n\n* **Test Case ID:** RCHS_PERF_001\n* **Objective:** Verify the system response time for creating, editing, retrieving, archiving, and deleting cases.\n* **Preconditions:**\n\t+ The system has a minimum of 100 cases.\n\t+ The system has 10 concurrent users.\n* **Steps:**\n\t1. Log in as an authorized user.\n\t2. Create a new case with minimum required metadata.\n\t3. Measure the response time for creating the case.\n\t4. Edit an existing case and measure the response time.\n\t5. Retrieve a case and measure the response time.\n\t6. Archive a case and measure the response time.\n\t7. Delete a case and measure the response time.\n* **Expected Result:**\n\t+ The system response time for each operation is less than 2 seconds.\n\n#### 1.2 System Throughput\n\n* **Test Case ID:** RCHS_PERF_002\n* **Objective:** Verify the system throughput for handling concurrent requests.\n* **Preconditions:**\n\t+ The system has a minimum of 100 cases.\n\t+ The system has 50 concurrent users.\n* **Steps:**\n\t1. Log in as an authorized user.\n\t2. Create 10 new cases with minimum required metadata using multiple users concurrently.\n\t3. Measure the system throughput in terms of requests per second.\n* **Expected Result:**\n\t+ The system throughput is at least 5 requests per second.\n\n### **2. Security Test Cases**\n\n#### 2.1 Authentication and Authorization\n\n* **Test Case ID:** RCHS_SEC_001\n* **Objective:** Verify that only authorized users can access and modify cases.\n* **Preconditions:**\n\t+ Two users with different roles (e.g., researcher, administrator) are created.\n* **Steps:**\n\t1. Log in as a researcher user.\n\t2. Attempt to create, edit, retrieve, archive, and delete a case.\n\t3. Log in as an administrator user.\n\t4. Attempt to create, edit, retrieve, archive, and delete a case.\n* **Expected Result:**\n\t+ The researcher user can only perform actions allowed by their role (e.g., create, edit, retrieve).\n\t+ The administrator user can perform all actions (e.g., create, edit, retrieve, archive, delete).\n\n#### 2.2 Data Encryption\n\n* **Test Case ID:** RCHS_SEC_002\n* **Objective:** Verify that sensitive data is encrypted in transit and at rest.\n* **Preconditions:**\n\t+ A case with sensitive data (e.g., participant details) is created.\n* **Steps:**\n\t1. Use a network protocol analyzer (e.g., Wireshark) to inspect traffic between the client and server.\n\t2. Verify that the data is encrypted using a secure protocol (e.g., HTTPS).\n\t3. Inspect the database storage to verify that the data is encrypted at rest.\n* **Expected Result:**\n\t+ The data is encrypted in transit and at rest using a secure protocol and encryption algorithm.\n\n### **3. Usability Test Cases**\n\n#### 3.1 User Interface\n\n* **Test Case ID:** RCHS_USA_001\n* **Objective:** Verify that the user interface is intuitive and easy to use.\n* **Preconditions:**\n\t+ A new user is created.\n* **Steps:**\n\t1. Log in as the new user.\n\t2. Create a new case with minimum required metadata.\n\t3. Edit an existing case.\n\t4. Retrieve a case.\n\t5. Archive a case.\n\t6. Delete a case.\n* **Expected Result:**\n\t+ The user can easily navigate the system and perform actions without assistance.\n\n#### 3.2 Error Handling\n\n* **Test Case ID:** RCHS_USA_002\n* **Objective:** Verify that the system handles errors and exceptions properly.\n* **Preconditions:**\n\t+ A case with invalid metadata is created.\n* **Steps:**\n\t1. Attempt to create a case with invalid metadata.\n\t2. Verify that the system displays a clear and concise error message.\n\t3. Attempt to edit a non-existent case.\n\t4. Verify that the system displays a clear and concise error message.\n* **Expected Result:**\n\t+ The system handles errors and exceptions properly and displays clear and concise error messages.\n\n### **4. Compatibility Test Cases**\n\n#### 4.1 Browser Compatibility\n\n* **Test Case ID:** RCHS_COM_001\n* **Objective:** Verify that the system is compatible with different browsers and versions.\n* **Preconditions:**\n\t+ Multiple browsers (e.g., Chrome, Firefox, Safari) and versions are installed.\n* **Steps:**\n\t1. Log in as an authorized user using each browser and version.\n\t2. Create a new case with minimum required metadata.\n\t3. Edit an existing case.\n\t4. Retrieve a case.\n\t5. Archive a case.\n\t6. Delete a case.\n* **Expected Result:**\n\t+ The system is compatible with different browsers and versions.\n\n#### 4.2 Operating System Compatibility\n\n* **Test Case ID:** RCHS_COM_002\n* **Objective:** Verify that the system is compatible with different operating systems.\n* **Preconditions:**\n\t+ Multiple operating systems (e.g., Windows, macOS, Linux) are installed.\n* **Steps:**\n\t1. Log in as an authorized user using each operating system.\n\t2. Create a new case with minimum required metadata.\n\t3. Edit an existing case.\n\t4. Retrieve a case.\n\t5. Archive a case.\n\t6. Delete a case.\n* **Expected Result:**\n\t+ The system is compatible with different operating systems.\n\n### **5. Data Integrity Test Cases**\n\n#### 5.1 Data Validation\n\n* **Test Case ID:** RCHS_DATA_001\n* **Objective:** Verify that the system validates data correctly.\n* **Preconditions:**\n\t+ A case with invalid metadata is created.\n* **Steps:**\n\t1. Attempt to create a case with invalid metadata.\n\t2. Verify that the system displays a clear and concise error message.\n\t3. Attempt to edit a case with invalid metadata.\n\t4. Verify that the system displays a clear and concise error message.\n* **Expected Result:**\n\t+ The system validates data correctly and displays clear and concise error messages.\n\n#### 5.2 Data Consistency\n\n* **Test Case ID:** RCHS_DATA_002\n* **Objective:** Verify that the system maintains data consistency.\n* **Preconditions:**\n\t+ A case is created with minimum required metadata.\n* **Steps:**\n\t1. Create a new case with minimum required metadata.\n\t2. Edit the case and update the metadata.\n\t3. Retrieve the case and verify that the metadata is updated correctly.\n\t4. Archive the case and verify that the metadata is preserved.\n\t5. Delete the case and verify that the metadata is removed.\n* **Expected Result:**\n\t+ The system maintains data consistency throughout the case lifecycle.\n\n### **Gherkin-Style Test Cases**\n\n```gherkin\nFeature: Create Case\n  As an authorized user\n  I want to create a new case\n  So that I can store and manage case metadata\n\n  Scenario: Create case with valid metadata\n    Given I am logged in as an authorized user\n    When I create a new case with valid metadata\n    Then the case is created successfully\n    And the case metadata is stored correctly\n\n  Scenario: Create case with invalid metadata\n    Given I am logged in as an authorized user\n    When I create a new case with invalid metadata\n    Then an error message is displayed\n    And the case is not created\n\nFeature: Edit Case\n  As an authorized user\n  I want to edit an existing case\n  So that I can update case metadata\n\n  Scenario: Edit case with valid metadata\n    Given I am logged in as an authorized user\n    And I have an existing case\n    When I edit the case with valid metadata\n    Then the case metadata is updated successfully\n    And the case metadata is stored correctly\n\n  Scenario: Edit case with invalid metadata\n    Given I am logged in as an authorized user\n    And I have an existing case\n    When I edit the case with invalid metadata\n    Then an error message is displayed\n    And the case metadata is not updated\n```\n\nNote: These test cases are not exhaustive, and additional test cases may be required to ensure thorough coverage of the system's functionality."
+
+
+B) Confirmation of the audio (recorded content of your voice) converted into correct text
+
+POST: https://api.groq.com/openai/v1/audio/translations
+MODEL: whisper-large-v3
+On uploading an audio file and click send request:
+
+{
+    "text": " Thank you for watching. Thanks for watching!",
+    "x_groq": {
+        "id": "req_01k7tmajvkfvztz3q7j5svw1t1"
+    }
+}
+
+Provide captcha (OCR images) as base64 string from different site --> confirm their text
+
+{
+  "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Extract the text from this image and let the upper or lower cases stay as it is. Return only those characters"
+        },
+        {
+          "type": "image_url",
+          "image_url": { 
+            "url": "/dist/web/assets/captcha-rn1S3orp.jpg" 
+          }         
+        }
+      ]
+    }
+  ],
+  "max_tokens": 500,
+  "temperature": 0.1
+}
+
+QUESTION: While I am using this model, am getting, unsupported protocol:  (only http and https are allowed)
+BODY: {
+    "error": {
+        "message": "The model `meta‑llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.",
+        "type": "invalid_request_error",
+        "code": "model_not_found"
+    }
+}
+
+4) Integrate the Prompt in LLM API
+{
+  "model": "llama-3.3-70b-versatile",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What's the time in Chennai?"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_a4n4",
+          "type": "function",
+          "function": {
+            "name": "get_time",
+            "arguments": "{\"location\":\"Chennai\", \"utc_time\":\"2025-10-18T12:00:00Z\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_a4n4",
+      "content": "The current time in Chennai is 5:30 PM (IST), based on UTC time 2025-10-18T12:00:00Z."
+    }
+  ]
+}
+
+OUTPUT: Unable to get as expected.
+
+SATURDAY ASSIGNEMENTS:
+
+CLASSROOM ASSIGNMENT:
+
+Instructions
+
+    - Generate ONLY a Selenium Java code
+    - Use TestNG as the test runner
+    - Add Javadoc for methods & class.
+    - use Selenium 2.30+ compatible imports.
+    - use meaningful method names
+    - [Do not] include explanations or test code
+    - Follow Locator strategies
+        - use ID only when it is unique and do not numbers in it.
+        - use NAME only ID is not present and when it is unique
+        - use XPATH (preferably attribute based or text based)
+        - Never use css
+
+Context 
+You are a Automation engineer testing a web application.
+
+Example -package week2.day1;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class CreateLead {
+	
+	public static void main(String[] args) {
+		
+		
+		// Step 0) Setup the chromedriver using webdrivermanager software
+		WebDriverManager.chromedriver().setup();
+		
+		// Step 1) Launch the chrome browser (Class Name -> ChromeDriver)
+		ChromeDriver driver = new ChromeDriver();
+		
+		// Step 2) Load the URL (http://leaftaps.com/opentaps/control/main) -> get
+		driver.get("http://leaftaps.com/opentaps");
+		
+		// Step 3) Maximize the chrome browser
+		driver.manage().window().maximize();
+		
+		// Step 4) Find the username and type the value (DemoSalesManager)
+		driver.findElement(By.id("username")).sendKeys("DemoSalesManager");
+		
+		// Step 5) Find the password and type the value (crmsfa)
+		driver.findElement(By.id("password")).sendKeys("crmsfa");	
+		
+		// Step 6) Find the login button and click
+		driver.findElement(By.className("decorativeSubmit")).click();
+		
+		// Step 7) Verify the title 
+		String title = driver.getTitle();
+		System.out.println(title);
+		
+		// Step 8) Click CRM/SFA link
+		driver.findElement(By.linkText("CRM/SFA")).click();
+		
+		// Step 9) Click Create Lead Link
+		driver.findElement(By.linkText("Create Lead")).click();
+		
+		// Step 10) Find the company name and type the company name
+		driver.findElement(By.id("createLeadForm_companyName")).sendKeys("TestLeaf");
+		
+		// Step 11) Find the first name and type your name
+		driver.findElement(By.id("createLeadForm_firstName")).sendKeys("Babu");
+
+		// Step 12) Find the last name and type your name
+		driver.findElement(By.id("createLeadForm_lastName")).sendKeys("Manickam");
+		
+		// Step 12 b) Select the Source dropdown with one of the visible text
+		WebElement source = driver.findElement(By.id("createLeadForm_dataSourceId"));
+		Select dd1 = new Select(source);
+		dd1.selectByVisibleText("Employee");
+		
+		// Step 12 c) Select the marketing campaign with one of the value
+		WebElement marketing = driver.findElement(By.id("createLeadForm_marketingCampaignId"));
+		Select dd2 = new Select(marketing);
+		dd2.selectByValue("9001");
+
+		// Step 13) Click Create Lead Button
+		driver.findElement(By.name("submitButton")).click();
+		
+		// Step 14) Print the new title
+		title = driver.getTitle();
+		System.out.println(title);		
+	}
+
+}
+
+Generate the code only for the below HTML DOM structure
+
+<div class="searchWidget___ff2e95 undefined" data-autoid="searchWidget"><div class="mainContent___56d604"><div class="inputsWrapper___8e443d"><div class="inputAndSwapWrapper___1c45b5"><div class="srcDestWrapper___11b20c" tabindex="0" role="button"><div class="placeHolderContainer___e0848c"><i class="icon___3f9515 icon icon-boarding_point"></i><div class="labelCityWrapper___dd1d0e"><div class="label___9f9f41 ">From</div><div class="srcDest___3c0d7e"></div></div></div></div></div><div class="srcDestWrapper___11b20c" tabindex="0" role="button"><div class="placeHolderContainer___e0848c"><i class="icon___3f9515 icon icon-dropping_point"></i><div class="labelCityWrapper___dd1d0e"><div class="label___9f9f41 ">To</div><div class="srcDest___3c0d7e"></div></div></div></div><div class="dateWrapper___5e7fce"><div class="dateInputWrapper___50eff3" tabindex="0" role="button" aria-label="Select Date of Journey. Current date: 18 Oct, 2025" aria-expanded="false" aria-haspopup="dialog"><i class="icon___22c3b8 icon icon-date_range"></i><div class="dojWrapper___9b2a92"><span class="dateLabel___ec3462 selected___2f6dd5">Date of Journey</span><span class="doj___9f3738">18 Oct, 2025</span></div></div><div class="buttonsWrapper___901264"><div class="tonalWrap___f5ad04 " style="--button-width:auto"><button class="tonalButton___0e681a " role="button" aria-label="Search for Today">Today</button></div><div class="tonalWrap___f5ad04 " style="--button-width:auto"><button class="tonalButton___0e681a " role="button" aria-label="Search for Tomorrow">Tomorrow</button></div></div></div></div><div class="womenFunnelWrapper___75b709"><div class="womenFunnelToggleContainer___ed7572"><div class="imageTextWrapper___a2636a" role="button" tabindex="0" aria-label="Booking for women, Know more"><img src="/rpwassets/public/images/female.svg" alt="" class="imageWrapper___74840c" width="32" height="32"><div class="textWrapper___90915c"><div class="text___d76473">Booking for women</div><div class="linkText___c6c0a2">Know more</div></div></div><div role="switch" aria-checked="false" aria-label="Booking for Women" tabindex="0"><label for="switch" class="switchLabel___018592 unChecked___99a7e5 enabled___05ad3a "><input id="switch" type="checkbox" class="switchInput___5498d5" aria-label="" tabindex="-1"></label></div></div></div></div><button class="primaryButton___93b44e searchButtonWrapper___1e2c20 " style="--button-width:100%"><i class="icon___089723 icon icon-search"></i>Search buses</button></div>
+
+Output: Qwen3-Max 
+
+package week2.day1;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+
+import java.time.Duration;
+
+/**
+ * Test class to automate bus ticket search functionality on a travel booking web application.
+ * Validates interaction with origin, destination, date selection, women-only booking toggle,
+ * and search button using XPath-based locators as per provided DOM structure.
+ */
+public class BusTicketSearchTest {
+
+    private WebDriver driver;
+    private WebDriverWait wait;
+
+    /**
+     * Initializes the ChromeDriver and WebDriverWait before each test method.
+     */
+    @BeforeMethod
+    public void setUp() {
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+    }
+
+    /**
+     * Verifies that the bus search page loads and the 'Search buses' button is displayed.
+     */
+    @Test
+    public void verifyBusSearchPageLoads() {
+        driver.get("https://example-bus-booking-site.com");
+        WebElement searchButton = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//button[contains(@class, 'searchButtonWrapper') and normalize-space()='Search buses']")
+        ));
+        Assert.assertTrue(searchButton.isDisplayed(), "Search buses button is not displayed.");
+    }
+
+    /**
+     * Tests selecting origin and destination cities and initiating a bus search.
+     */
+    @Test
+    public void testSelectOriginAndDestinationAndSearch() {
+        driver.get("https://example-bus-booking-site.com");
+
+        // Click 'From' field
+        WebElement fromField = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//div[@role='button' and .//div[text()='From']]")
+        ));
+        fromField.click();
+
+        // Assume city selection modal appears; simulate selecting a city (example: Chennai)
+        WebElement chennaiOption = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//div[contains(@class, 'cityOption') and text()='Chennai']")
+        ));
+        chennaiOption.click();
+
+        // Click 'To' field
+        WebElement toField = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//div[@role='button' and .//div[text()='To']]")
+        ));
+        toField.click();
+
+        // Select destination city (example: Bangalore)
+        WebElement bangaloreOption = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//div[contains(@class, 'cityOption') and text()='Bangalore']")
+        ));
+        bangaloreOption.click();
+
+        // Click Search buses button
+        WebElement searchButton = driver.findElement(
+                By.xpath("//button[contains(@class, 'searchButtonWrapper') and normalize-space()='Search buses']")
+        );
+        searchButton.click();
+
+        // Verify results page or loading indicator appears
+        WebElement resultsContainer = wait.until(ExpectedConditions.presenceOfElementLocated(
+                By.xpath("//div[@id='busResults' or contains(@class, 'resultsContainer')]")
+        ));
+        Assert.assertNotNull(resultsContainer, "Bus search results did not load.");
+    }
+
+    /**
+     * Validates that selecting 'Today' sets the correct date in the journey date field.
+     */
+    @Test
+    public void testSelectTodayDate() {
+        driver.get("https://example-bus-booking-site.com");
+
+        WebElement todayButton = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//button[@aria-label='Search for Today']")
+        ));
+        todayButton.click();
+
+        WebElement dateDisplay = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//span[contains(@class, 'doj')]")
+        ));
+        String selectedDate = dateDisplay.getText();
+        Assert.assertFalse(selectedDate.isEmpty(), "Date of journey was not updated after clicking 'Today'.");
+    }
+
+    /**
+     * Tests enabling the 'Booking for women' toggle switch.
+     */
+    @Test
+    public void testEnableWomenBookingToggle() {
+        driver.get("https://example-bus-booking-site.com");
+
+        WebElement womenToggle = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//div[@role='switch' and @aria-label='Booking for Women']")
+        ));
+        womenToggle.click();
+
+        WebElement switchInput = driver.findElement(By.xpath("//input[@id='switch']"));
+        Assert.assertTrue(switchInput.isSelected(), "Women booking toggle was not enabled.");
+    }
+
+    /**
+     * Validates that the 'Tomorrow' button updates the journey date accordingly.
+     */
+    @Test
+    public void testSelectTomorrowDate() {
+        driver.get("https://example-bus-booking-site.com");
+
+        WebElement tomorrowButton = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//button[@aria-label='Search for Tomorrow']")
+        ));
+        tomorrowButton.click();
+
+        WebElement dateLabel = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//span[contains(@class, 'doj')]")
+        ));
+        String tomorrowDate = dateLabel.getText();
+        Assert.assertFalse(tomorrowDate.isEmpty(), "Date of journey was not updated after clicking 'Tomorrow'.");
+    }
+
+    /**
+     * Verifies that the 'Know more' link for women booking is present and clickable.
+     */
+    @Test
+    public void testWomenBookingKnowMoreLink() {
+        driver.get("https://example-bus-booking-site.com");
+
+        WebElement knowMoreLink = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//div[@class='linkText___6aa381' and text()='Know more']")
+        ));
+        Assert.assertTrue(knowMoreLink.isDisplayed(), "'Know more' link for women booking is not displayed.");
+    }
+
+    /**
+     * Closes the browser after each test method.
+     */
+    @AfterMethod
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}
 
